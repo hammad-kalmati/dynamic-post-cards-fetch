@@ -1,17 +1,14 @@
 async function handleData() {
     const response = await fetch('https://jsonplaceholder.typicode.com/posts');
     const data = await response.json();
-
-
-
-    console.log(data);
-
+    
     showCards(data);
 }
 
 function showCards(products) {
     const container = document.getElementById('container');
-
+    container.innerHTML = '';
+    
     products.forEach(element => {
         let { title , body , id } = element;
 
